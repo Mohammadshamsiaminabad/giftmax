@@ -6,7 +6,6 @@ import { useState } from "react";
 
 export default function BlugPageClient() {
   const [count, setCount] = useState(0);
-
   return (
     <main>
       <div 
