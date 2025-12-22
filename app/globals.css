@@ -1,13 +1,61 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 * {
-  font-family: "Rubik", sans;
-}
-body {
-  background-color: #ffffff;
-
+  scroll-behavior: smooth;
 }
 
-.label::before {
-  content: "تومان"
+@layer utilities {
+  .group:active .group-active\.text-shadow { text-shadow: 2px 2px 4px #EB384E; }
+  .text-shadow-sm { text-shadow: 1px 1px 2px #EB384E; }
+  .text-shadow-lg { text-shadow: 3px 3px 8px #EB384E; }
+  .perspective-1000 { perspective: 1000px; }
+  .scale-opacity { animation: scale-opacity-keyframes 600ms ease forwards; }
+  .open-menu { animation: open-menu-keyframes 450ms ease forwards; }
+  .close-menu { animation: close-menu-keyframes 450ms ease forwards; }
+}
+
+@layer components {
+  .rocket {
+    background: url(/rocket.svg) no-repeat -60px -25px;
+    width: 160px;
+    height: 180px;
+  }
+  .message {
+    background: url(/message.svg) no-repeat -9px -20px;
+    width: 200px;
+    height: 125px;
+  }
+  .lighting {
+    background: url(/lighting.svg) no-repeat -60px -21px;
+    width: 160px;
+    height: 165px;
+  }
+  .bank-saman {
+    background: url(/bank-saman.png) no-repeat -30px 0px;
+    width: 130px;
+    height: 62px;
+  }
+}
+
+@keyframes scale-opacity-keyframes {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes open-menu-keyframes {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes close-menu-keyframes {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
 }

@@ -1,0 +1,48 @@
+module.exports = {
+  darkMode: "media",
+  theme: {
+    extend: {
+      backgroundImage: {
+        "slider-1": "url(/slider-1.png)",
+        "shopping-cart": "url(/shopping-cart.png)",
+        "add": "url(/add.png)",
+        "subtract": "url(/subtract.png)",
+        "trash": "url(/trash.png)",
+        "expire-time": "url(/expire-time.png)",
+        "check": "url(/check.png)",
+        "wallet": "url(/wallet.png)",
+        "bank-saman": "url(/bank-saman.png)",
+        "zarin-pal": "url(/zarin-pal.png)",
+        "advertisment-1": "url(/advertisment-1.png)",
+        "video-img": "url(/learn.png)",
+        "special-offer2": "url(/specialOffer-2.svg)",
+        "check-square": "url(/check-square.svg)",
+        "youtube": "url(/youtube.svg)",
+        "facebook": "url(/facebook.svg)",
+        "telegram": "url(/telegram.svg)",
+        "instagram": "url(/instagram.svg)",
+        "awesome-plus": "url(/awesome-plus.svg)",
+        "awesome-circle": "url(/awesome-circle.svg)",
+        "awesome-triangle": "url(/awesome-triangle.svg)",
+        "search": "url(/search.svg)",
+        "close": "url(/close.png)",
+      },
+      colors: {
+        "app-red": "#EB384E",
+        "app-blue": "#4198EB",
+        "app-gray": "#707070",
+        "app-pink": "#F0ACFC",
+        "app-green": "#27CF48",
+        "app-skeleton": "#DFDFDF",
+        "gradient-first": "#3897EB",
+        "gradient-second": "#F4ACFC",
+      },
+    },
+  },
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./pages/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+  ],
+  plugins: []
+};

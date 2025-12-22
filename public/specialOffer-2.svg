@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="285" height="98" viewBox="0 0 285 98">
+  <g id="Ellipse_18" data-name="Ellipse 18" transform="translate(14 2)" fill="none" stroke="#eb384e" stroke-width="10">
+    <ellipse cx="9" cy="10" rx="9" ry="10" stroke="none"/>
+    <ellipse cx="9" cy="10" rx="4" ry="5" fill="none"/>
+  </g>
+  <g id="Ellipse_19" data-name="Ellipse 19" transform="translate(266 33)" fill="none" stroke="#eb384e" stroke-width="10" stroke-dasharray="32 0">
+    <circle cx="9.5" cy="9.5" r="9.5" stroke="none"/>
+    <circle cx="9.5" cy="9.5" r="4.5" fill="none"/>
+  </g>
+  <g id="Polygon_1" data-name="Polygon 1" transform="translate(54.205 47.061) rotate(135)" fill="#fff">
+    <path d="M 17.51224327087402 17.27970123291016 L 6.001631736755371 17.27970123291016 L 11.75693798065186 7.107536315917969 L 17.51224327087402 17.27970123291016 Z" stroke="none"/>
+    <path d="M 11.75693798065186 -3.814697265625e-06 L 23.51387214660645 20.77970695495605 L 3.814697265625e-06 20.77970695495605 L 11.75693798065186 -3.814697265625e-06 Z" stroke="none" fill="#eb384e"/>
+  </g>
+  <circle id="Ellipse_20" data-name="Ellipse 20" cx="5" cy="5" r="5" transform="translate(0 88)" fill="#eb384e"/>
+  <circle id="Ellipse_21" data-name="Ellipse 21" cx="5" cy="5" r="5" transform="translate(252)" fill="#eb384e"/>
+</svg>

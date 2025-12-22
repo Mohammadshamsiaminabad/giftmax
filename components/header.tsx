@@ -1,936 +1,288 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { BiPhone, BiLayer } from "react-icons/bi";
-import { GrUp } from "react-icons/gr";
-import { MdAlarmOff } from "react-icons/md";
+import GiftCart from "./giftcart";
+import HeaderDescription from "./header-description";
+import CurrentPrice from "./current-price";
+import { useEffect, useRef } from "react";
+import { UseMainPageContext } from "./main-page-context";
+import { FaShoppingCart, FaUser } from "react-icons/fa";
+import { BiSearch, BiShoppingBag, BiUser } from "react-icons/bi";
 
-export function toPersianDigits(input: string | number): string {
-  return String(input).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[parseInt(d)]);
+interface HeaderProps {
+  specialOffer?: boolean;
+  description?: boolean;
 }
 
-const data = [
-  {
-    title: "دسته بندی گیفت کارت",
-    url: "#",
-    data: [
-      {
-        title: "⚡گیفت کارت  پلی استیشن us",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت ۱ دلار پلی استیشن آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 2 دلار پلی استیشن آمریکا 🇺🇸",
-            url: "#"
-          },
-          {
-            title: "گیفت کارت 3 دلار پلی استیشن آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 5 دلار پلی استیشن 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 10 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 20 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 25 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 60 دلار پلی استیشن 🇺🇸 🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 75 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 100 دلار پلی استیشن 🇺🇸🎮",
-            url: "#",
-          },
-          {
-            title: "اشتراک پلی استیشن پلاس اسنشیال 1 ماه",
-            url: "#",
-          },
-          {
-            title: "اشتراک پلی استیشن پلاس اسنشیال 3 ماه",
-            url: "#",
-          },
-          {
-            title: "اشتراک پلی استیشن پلاس اسنشیال 12 ماه",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡گیفت کارت ایکس باکس",
-        url: "#",
-        data: [
-          {
-            title: "ایکس باکس لایو گلد1 ماه",
-            url: "#",
-          },
-          {
-            title: "ایکس باکس گلد 14 روزه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 1 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "ایکس باکس لایو گلد 3ماه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 100 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 60 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 50دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "Ea Aaccess یک ماه ایکس باکس وان",
-            url: "#",
-          },
-          {
-            title: "Ea Aaccess دوازده ماه ایکس باکس",
-            url: "#",
-          },
-          {
-            title: "ایکس باکس لایو گلد 12 ماه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 10 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 25 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 20 دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 15دلار 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت ایکس باکس 100 دلار 🇺🇸",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡گیفت کارت اپل-آیتونز 🇺🇸",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت اپل آیتونز 2 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 3 دلار 📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 4 دلار 🇺🇸📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 5 دلار 🇺🇸📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 10 دلار 📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 20 دلار 🇺🇸📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 25 دلار 🇺🇸📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 30 دلار 🇺🇸📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 50 دلار 📱",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اپل آیتونز 100دلار 📱",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡ گیفت کارت استیم",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت 3 دلاری استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 5 دلاری استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 6 دلاری استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 9دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 10 دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 15 دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 20 دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 25 دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 30 دلاری استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50 دلار استیم گلوبال",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 10 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 20 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 30 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 50 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 60 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 100 دلار آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 10 دلار ترکیه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 25 دلار ترکیه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 50 دلار ترکیه",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 100 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 100 پزو – آرژانتین 🇦🇷",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 200 پزو – آرژانتین 🇦🇷",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 300 پزو – آرژانتین 🇦🇷",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 500 پزو – آرژانتین 🇦🇷",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 1000 پزو – آرژانتین 🇦🇷",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 40hk هنگ کنگ",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 80hk هنگ کنگ",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 300hk هنگ کنگ",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت استیم 100hk",
-            url: "#",
-          },
-
-        ]
-      },
-      {
-        title: "⚡گیفت کارت ریزرگلد",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت 5 دلار ریزرگلد آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 10 دلار ریزرگلد آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 20 دلار ریزرگلد آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50 دلار ریزرگلد آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 100 دلار ریزرگلد آمریکا 🇺🇸",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡گیفت کارت گوگل پلی",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت گوگل پلی 5 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 10 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 15 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 20 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 25 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 30 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 50 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 60 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت گوگل پلی 100 دلار",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡دلار پابجی موبایل",
-        url: "#",
-        data: [
-          {
-            title: "۶۰ یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "190 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "325 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "650 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "1800 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "3850 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "8100 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "16200 یوسی پابجی موبایل",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡ گیفت کارت وانیلا",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت ۲۰ دلار ویزا وانیلا آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 25 دلار ویزا وانیلا آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50 دلار ویزا وانیلا آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 100 دلار ویزا وانیلا آمریکا 🇺🇸",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡گیفت کارت نینتندو",
-        url: "#",
-        data: [
-          
-
-
-
-
-
-          {
-            title: "گیفت کارت 10 دلار نینتندو آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 20 دلار نینتندو آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 45 دلار نینتندو آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50دلار نینتندو آمریکا 🇺🇸",
-            url: "#",
-          },
-          {
-            title: "نینتندو آنلاین 3 ماه",
-            url: "#",
-          },
-          {
-            title: "نینتندو آنلاین 12 ماه",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "⚡جم فری فایر + الماس",
-        url: "#",
-        data: [
-          
-
-
-
-
-          {
-            title: "جم فری فایر بسته 100 تایی+ 10 الماس💎",
-            url: "#",
-          },
-          {
-            title: "جم فری فایر بسته 210 تایی+ 21 الماس 💎",
-            url: "#",
-          },
-          {
-            title: "جم فری فایر بسته 530تایی+53 الماس 💎",
-            url: "#",
-          },
-          {
-            title: "جم فری فایر بسته 1080 تایی+108 الماس💎",
-            url: "#",
-          },
-          {
-            title: "جم فری فایر بسته 2200 تایی+ 220",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "⚡یوسی پابجی موبایل",
-        url: "#",
-        data: [
-          {
-            title: "۶۰ یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "190 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "325 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "650 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "1800 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "3850 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "8100 یوسی پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "16200 یوسی پابجی موبایل",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "⚡اسپاتیفای ( Spotify )",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت اسپاتیفای 10 دلار 🎧",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت اسپاتیفای 30 دلار 🎧",
-            url: "#",
-          },
-        ],
-      }
-    ]
-  },
-  {
-    title: "محتوا و وبلاگ",
-    data: [
-      {
-        title: "آموزش استفاده از ...",
-        url: "#",
-        data: [
-          {
-            title: "آموزش استفاده از گیفت کارت اپل آیتونز",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت گوگل پلی و ریدیم",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت پلی استیشن",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت روبولوکس",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت اورجین Orjin",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت فورتینایت",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت مینت",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت آمازون",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت اسپاتیفای",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت مایکروسافت",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت نینتندو",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت اسکایپ",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت Leage Of the Legend",
-            url: "#",
-          },
-          {
-            title: "آموزش نحوه استفاده از گیفت کارت روبولوکس (Robolox)",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده و خرید گیفت کارت APEX Legend",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده گیفت کارت اچ ار کی گیم (HRK Game)",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارتهای facebook",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گیفت کارت های مایکروسافت",
-            url: "#",
-          },
-          {
-            title: "آموزش استفاده از گيفت كارت بتل نت | Battle.net",
-            url: "#",
-          },
-          {
-            title: "⚡رفع مشکل ارورر گیفت کارت گوگل ⚡",
-            url: "#",
-          },
-          {
-            title: "آموزش ساخت اپل آیدی رایگان از طریق iPhone",
-            url: "#",
-          },
-          {
-            title: "آموزش نحوه رزرو هتل از سایت Hotels.com🏨",
-            url: "#",
-          },
-          {
-            title: "آموزش رفع مشکلات گیم پس آلتیمیت بعد از خرید Gamepass",
-            url: "#",
-          },
-          {
-            title: "آموزش شارژ اپل آیدی با گیفت کارت آی تیونز",
-            url: "#",
-          },
-          {
-            title: "مشکلات و سوالات مربوط به استفاده از گیفت کارت آیتونز",
-            url: "#",
-          },
-          {
-            title: "سئوالات متداول و حل مشکلات پابجی موبایل",
-            url: "#",
-          },
-          {
-            title: "لیست ارورها و مشکلات رایج و راه حل های ممکن در گیفت کارت ایکس باکس واستفاده درکنسول xbox one",
-            url: "#",
-          },
-        ]
-      },
-      {
-        title: "اخبار",
-        url: "#",
-        data: []
-      },
-      {
-        title: "دسته بندی وبلاگ",
-        url: "#",
-        data: [
-          {
-            title: "پلی استیشن (Playstation)",
-            url: "#",
-          },
-          {
-            title: "اپل (Itunes)",
-            url: "#",
-          },
-          {
-            title: "استیم (Steam)",
-            url: "#",
-          },
-          {
-            title: "ارزدیجیتال و ویزاکارت",
-            url: "#",
-          },
-          {
-            title: "گیفت کارتهای متفرقه",
-            url: "#",
-          },
-          {
-            title: "گوگل پلی (Google Play)",
-            url: "#",
-          },
-          {
-            title: "ایکس باکس ( Xbox )",
-            url: "#",
-          },
-          {
-            title: "پایجی موبایل (پرایم ، پرایم پلاس ..)",
-            url: "#",
-          },
-          {
-            title: "اسپاتیفای (Spotify)",
-            url: "#",
-          },
-          {
-            title: "گیفت کارتهای متفرقه",
-            url: "#",
-          },
-          {
-            title: "نینتندوسوئیچ (Nintendo Switch)",
-            url: "#",
-          },
-        ],
-      }
-    ]
-  },
-  {
-    title: "گیفت کارت متفرقه",
-    data: [
-      {
-        title: "گیفت کارت پلی استیشن 🇬🇧/🇦🇪",
-        url: "#",
-       
-
-        data: [
-          {
-            title: "گیفت کارت پلی استیشن امارات 10 دلار",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت پلی استیشن امارات 50 دلار",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "گیفت کارت روبلاکس",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت روبلاکس 10 دلار آمریکا ⚔️",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت روبلاکس 20 دلار آمریکا ⚔️",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت روبلاکس 50 دلار آمریکا ",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "گیفت کارت hotels.com",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت 50 دلار Hotels.com 🏨",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 100 دلار Hotels.com 🏨",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "گیفت کارت گیم استاپ",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت 5 دلار GameStop 🎮",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 10 دلار GameStop 🎮",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "گیفت کارت بلیزارد",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت 5 دلار بلیزارد بتل نت 🎯",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 10 دلار بلیزارد بتل نت 🎯",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت 50 دلار بلیزارد بتل نت 🎯",
-            url: "#",
-          },
-        ],
-      },
-      {
-        title: "گیفت کارت نت فلیکس",
-        url: "#",
-        data: [
-          {
-            title: "گیفت کارت نتفلیکس 20 دلار🎥",
-            url: "#",
-          },
-          {
-            title: "گیفت کارت نتفلیکس 50 دلار 🎥",
-            url: "#",
-          },
-        ],
-      }
-    ]
-  },
-  {
-    title: "مطالب برگزیده گیفت مکس",
-    url: "#",
-    data: [
-      {
-        title: "جرایم سایبری",
-        url: "#",
-        data: [
-          {
-            title: "فیشینگ چیست ؟ معضل سایتهای خرید",
-            url: "#",
-          },
-
-        ]
-      }
-    ]
-  }
-];
-
-
-export default function Header() {
-  const [categoryIndex, setCategoryIndex] = useState<number | null>(null);
-  const [category2Index, setCategory2Index] = useState<number | null>(null);
+export default function Header(props: HeaderProps) {
+  const { specialOffer, description } = props;
+  const { 
+    openMenu, setOpenMenu,
+    menuAnimation,
+    menuRef, handleOpenMenu, handleCloseMenu } = UseMainPageContext();
+  const handleAnimationEnd = () => { if (!menuAnimation) setOpenMenu(false); };
 
   return (
-    <header className="fixed top-0 left-0 right-0 shadow-md z-50">
-      <div className="flex justify-between items-center px-10">
-        <Image width={150} height={75} alt="main_logo" src="/main_logo.png" />
-        <div className="flex items-center pl-5 gap-10 bg-blue-500 rounded-2xl">
-          <div className="flex justify-between gap-5 items-center bg-white rounded-2xl p-5">
-            <nav>
-              <ul className="text-gray-600">
-                <li className="inline-block mx-2 px-2 border-l hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">خانه</Link></li>
-                <li className="inline-block mx-2 px-2 border-l hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">فروشگاه</Link></li>
-                <li className="inline-block mx-2 px-2 border-l hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">قوانین و مقررات</Link></li>
-                <li className="inline-block mx-2 px-2 border-l hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">تماس با ما</Link></li>
-                <li className="inline-block mx-2 px-2 border-l hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">وبلاگ</Link></li>
-                <li className="inline-block mx-2 hover:text-blue-500 hover:scale-105 duration-150"><Link href="#">ویدیو اموزشی</Link></li>
-              </ul>
-            </nav>
-            <div className="shadow-md rounded-lg p-2 border border-white hover:border-blue-500 hover:-translate-y-1 duration-250">
-              <div className="inline-block border-l px-2">
-                <BiPhone className="inline-block mx-2 text-blue-500" size={24} />
-                <h3 className="inline-block">پشتیبانی</h3>
-              </div>
-              <p className="inline-block px-2 text-blue-500">{toPersianDigits("09372821372")}</p>
+    <header>
+      {openMenu && (
+        <div 
+          ref={menuRef}
+          onAnimationEnd={handleAnimationEnd}
+          className={`
+            ${menuAnimation ? "open-menu" : "close-menu"} fixed top-0 h-[100dvh] w-[70%] rounded-l-xl bg-white shadow-[0px_0px_10px_#00000045] z-50
+            lg:hidden`}>
+          <div className="flex justify-between items-center p-4">
+            <div className="flex gap-4 text-app-red">
+              <Link onClick={handleCloseMenu} href="/shopcart">
+                <BiShoppingBag size={28} />
+              </Link>
+              <Link href="/profile">
+                <BiUser size={28} />
+              </Link>
+              <button>
+                <BiSearch size={28} />
+              </button>
             </div>
+            <button
+              className="w-10 h-10 bg-close bg-contain" 
+              onClick={handleCloseMenu}>
+            </button>
           </div>
+
+          <nav className="mt-16">
+            <ul>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/">خانه</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/categories">دسته بندی</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/rules-and-regulations">قوانین و مقررات</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/#faq">سوالات متداول</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/contact-us">تماس باما</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/#special-offer">پیشنهاد شگفت انگیز</Link></button>
+              </li>
+              <li className="my-2">
+                <button className="w-full text-right" onClick={handleCloseMenu}><Link className="block w-full border-b py-1 px-2" href="/blugs">بلاگ ها</Link></button>
+              </li>
+            </ul>
+          </nav>
+          <div className="mt-20 mx-auto w-1/2 flex items-center gap-4">
+            <Link href="#">
+              <Image className="invert" src="/youtube.svg" alt="" width={33} height={25} />
+            </Link>
+            <Link href="#">
+              <Image className="invert" src="/facebook.svg" alt="" width={16} height={30} />
+            </Link>
+            <Link href="#">
+              <Image className="invert" src="/telegram.svg" alt="" width={28} height={24} />
+            </Link>
+            <Link href="#">
+              <Image className="invert" src="/instagram.svg" alt="" width={28} height={29} />
+            </Link>
+          </div>
+        </div>
+      )}
+      <div 
+        className="
+          fixed top-0 inset-x-0 z-40 bg-white rounded-b-xl
+          flex items-center justify-between shadow-md py-1 px-3
+          lg:py-10 lg:px-20 lg:rounded-b-none">
+        <div>
+          <Image className="inline-block w-16 h-16 md:w-[76px] md:h-[76px]" src="/giftmax-logo.svg" alt="گیفت مکس" width={74} height={74} />
+          <div className="mr-2 align-middle hidden md:inline-block">
+            <p className="text-app-red text-2xl font-bold">گیفت مکس</p>
+            <p className="text-app-gray text-lg">فروشگاه رسمی فروش گیفت کارت</p>
+          </div>
+        </div>
+        <nav 
+          className="
+            hidden
+            lg:block lg:max-w-[360px] xl:max-w-full">
+          <ul>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/">خانه</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/categories">دسته بندی</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/rules-and-regulations">قوانین و مقررات</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/#faq">سوالات متداول</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/contact-us">تماس باما</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/#special-offer">پیشنهاد شگفت انگیز</Link>
+            </li>
+            <li className="inline-block mx-2">
+              <Link 
+                className="
+                  relative block text-center
+                  before:absolute before:bottom-0 before:inline-block before:w-0 before:h-0.5 before:bg-black before:duration-500
+                  hover:before:w-full" href="/blugs">بلاگ ها</Link>
+            </li>
+          </ul>
+        </nav>
+        <div className="hidden lg:block">
+          <Image className="inline-block mx-1" src="/search.svg" alt="جستوجو" width={27} height={27} />
+          <Link className="inline-block mx-3 shadow-lg p-2 shadow-app-red bg-app-red text-white rounded-full" href="/sign-in">ورود/عضویت</Link>
+        </div>
+        <button 
+          onClick={handleOpenMenu}
+          className="block lg:hidden p-1 border border-black rounded-md">
+          <Image className="invert" src="/menu.svg" alt="" width={38} height={38} />
+        </button>
+      </div>
+      <div 
+        className="
+          mt-20 mx-3 p-2 rounded-xl bg-[#F6F6F6]
+          lg:mx-24 lg:p-4 lg:mt-44">
+        <p className="inline-block text-app-red mx-2 text-lg">آخرین اعلانات</p>
+        <p className="inline-block text-app-gray mx-2">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است </p>
+      </div>
+      <div 
+        className="
+          mt-3 mx-2 flex flex-col gap-2 
+          lg:mt-5 lg:mx-24 lg:flex-row lg:gap-5">
+        <div 
+          className="
+            relative w-full lg:basis-[calc(80%)] aspect-[3.711711] z-0 overflow-hidden
+            before:absolute before:inset-0 before:content-[''] before:bg-slider-1 before:bg-cover before:bg-no-repeat before:-z-10
+            lg:before:bg-contain">
+
+          <div dir="ltr" className="absolute left-[10%] bottom-[20%]">
+            <div className="inline-block mx-0.5 w-4 h-2 rounded-full bg-white"></div>
+            <div className="inline-block mx-0.5 w-2 h-2 rounded-full bg-white"></div>
+            <div className="inline-block mx-0.5 w-2 h-2 rounded-full bg-white"></div>
+            <div className="inline-block mx-0.5 w-2 h-2 rounded-full bg-white"></div>
+          </div>
+        </div>
+        <div className="lg:basis-[calc(20%-20px)] animate-pulse">
+          <GiftCart 
+            title="پلی استیشن 10 دلاری"
+            price={288000}
+            img="/itunes-100.webp"
+            specialOffer
+            tether={10}
+            mt />
+        </div>
+
+      </div>
+      {description && (
+        <div 
+          className="
+            mx-3 flex flex-col gap-2 mt-2
+            lg:gap-5 lg:mx-24 lg:mt-5 lg:flex-row">
+            <HeaderDescription
+              desc="کد محصول بلافاصله پس از خرید تحویل داده می شود.از قسمت گزارش خرید تمامی کدهای خریداری شده را مشاهده نمایید"
+              img="rocket"
+              width={110}
+              height={180}
+              gradientFirst="#00B9FF"
+              gradientSecond="#2C75D5"
+              />
+            <HeaderDescription
+              desc="خواهشمند است در انتخاب کالا دقت فرمایید؛ کد تحویل داده شده تعویض و یا مرجوع نمی گردد"
+              img="message"
+              width={194}
+              height={154}
+              gradientFirst="#FF00BB"
+              gradientSecond="#8218E0" />
+            <HeaderDescription
+              desc="جهت تماس با ما از طریق تلگرام پشتیبانی کلیک کنید جهت عضویت در کانال تلگرام کلیک کنید"
+              img="lighting"
+              width={230}
+              height={230}
+              gradientFirst="#EEB735"
+              gradientSecond="#DC6008" />
+          </div>
+      )}
+      {specialOffer && (
+        <div 
+          id="special-offer"
+          className="
+            flex justify-between gap-10 flex-col mt-5 mx-3 overflow-x-hidden
+            lg:mx-24 lg:mt-5 lg:flex-row lg:items-center">
           <div>
-            <Image className="inline-block mx-2 cursor-pointer" width={24} height={24} alt="searching" src="/searching.png" />
-            <div className="bg-white p-1 mx-2 rounded-sm inline-block hover:scale-105 duration-250 cursor-pointer">
-              <h3 className="text-gray-600">وارد شوید/عضویت</h3>
+            <div>
+              <Image className="inline-block w-16 h-16 md:w-[76px] md:h-[76px]" src="/giftmax-logo.svg" alt="گیفت مکس" width={74} height={74} />
+              <div className="mr-2 align-middle inline-block">
+                <p className="text-app-red text-2xl font-bold">گیفت مکس</p>
+                <p className="text-app-gray text-lg">فروشگاه رسمی فروش گیفت کارت</p>
+              </div>
             </div>
+            <p 
+              className="
+                relative w-[285px] h-[127px] text-center p-2 text-[51px] text-app-red mt-5
+                before:absolute before:inset-0 before:bg-special-offer2 before:bg-center before:translate-y-5 before:bg-contain before:bg-no-repeat before:z-0">پیشنهادات شگفت‌انگیز</p>
+          </div>
+          <div 
+            style={{ scrollbarWidth: "none" }}
+            className="
+              flex gap-2 overflow-x-auto snap-x snap-mandatory
+              lg:gap-5 lg:flex-1">
+            {new Array(4).fill(0).map((_, index) => (
+              <div
+                className="
+                  basis-[calc(50%-8px)] shrink-0 snap-start
+                  lg:basis-[calc(25%-(60px/4))]"
+                key={index}>
+                <GiftCart
+                  titleEn="Playstation Card 10$"
+                  title="پلی استیشن 10 دلاری"
+                  price={288000}
+                  priceWithoutOff={298000}
+                  img="/razergold-10.png"
+                  tether={10}
+                  specialOffer
+                  countdownEn
+                  countdownTime={
+                    (24 * 7 * 60 * 60 * 1000) +
+                    (12 * 60 * 60 * 1000) +
+                    (10 * 60 * 1000) +
+                    (5 * 1000)
+                  } />
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="flex justify-evenly gap-5 pt-5 px-28">
-        <div className="z-50 group/categories relative pb-4 hover:text-blue-500 duration-200">
-          <BiLayer className="inline-block" size={24} />
-          <p className="inline-block mx-3">دسته بندی</p>
-          <GrUp className="inline-block group-hover/categories:rotate-180 duration-200" />
-          <div className="bg-blue-500 absolute left-1/2 -translate-x-1/2 bottom-0 w-0 h-1 duration-200 group-hover/categories:w-4 rounded-t-full"></div>
-          <div className="flex absolute top-[102%] right-0 w-[60vw] overflow-hidden max-h-0 bg-white rounded-2xl shadow-lg transition-[max-height] group-hover/categories:max-h-52 duration-500 px-4">
-            <div className="text-[12px] min-w-40 max-w-40 border-l border-neutral-500 my-2 px-4">
-              {data.map((item, index) => (
-                <Link href={item.url || "#"} style={categoryIndex === index ? { backgroundColor: "#3b82f6", color: "#fff" }: {}} onMouseMove={() => setCategoryIndex(index)} key={index} className="block text-neutral-500 p-1 my-2 rounded-sm hover:bg-blue-500 hover:text-white duration-300">{item.title}</Link>
-              ))}
-            </div>
-            <div className="text-[12px] min-w-40 max-w-40 border-l overflow-auto border-neutral-500 my-2 px-4">
-              {data[categoryIndex!]?.data?.map((item, index) => (
-                <Link href={item.url || "#"} style={category2Index === index ? { backgroundColor: "#3b82f6", color: "#fff" }: {}} onMouseMove={() => setCategory2Index(index)} key={index} className="block text-neutral-500 p-1 my-2 rounded-sm hover:bg-blue-500 hover:text-white duration-300">{item.title}</Link>
-              ))}
-            </div>
-            <div className="flex-1 flex flex-wrap overflow-auto text-[10px] my-2 px-4">
-              {data[categoryIndex!]?.data[category2Index!]?.data.map((item, index) => (
-                <Link href={item.url || "#"} key={index} className="block text-neutral-500 max-h-12 min-w-26 basis-1/3 p-1 my-2 rounded-sm hover:bg-blue-500 hover:text-white duration-300">{item.title}</Link>
-              ))}
-            </div>
-          </div>
-        </div>
-        <Link className="group hover:text-blue-500 duration-250 relative pb-4" href="#">
-          <p>دی ان اس گیمینگ ( آپدیت روزانه )</p>
-          <div className="bg-blue-500 absolute left-1/2 -translate-1/2 bottom-0 w-0 h-1 duration-250 group-hover:w-4 rounded-t-full"></div>
-        </Link>
-        <Link className="group hover:text-blue-500 duration-250 relative pb-4" href="#">
-          <p>آموزش ساخت اپل آیدی ( Apple Id )</p>
-          <div className="bg-blue-500 absolute left-1/2 -translate-1/2 bottom-0 w-0 h-1 duration-250 group-hover:w-4 rounded-t-full"></div>
-        </Link>
-        <Link className="group hover:text-blue-500 duration-250 relative pb-4" href="#">
-          <p>آدرس فیک (Fake Adress) برای حل مشکلات هویتی</p>
-          <div className="bg-blue-500 absolute left-1/2 -translate-1/2 bottom-0 w-0 h-1 duration-250 group-hover:w-4 rounded-t-full"></div>
-        </Link>
-        <Link className="hover:text-red-600 duration-250" href="#">
-          <p className="inline-block">تخفیف های زمان دار</p>
-          <MdAlarmOff size={24} className="inline-block text-red-600 mx-2" />
-        </Link>
-      </div>
+      )}
+      <CurrentPrice />
     </header>
-  );
+  )
 }

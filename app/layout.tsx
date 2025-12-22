@@ -1,22 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Rubik } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/header";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const rubikMono = Rubik({
-  variable: "--font-rubik-mono",
-  subsets: ["arabic", "latin"]
-})
+import type { Metadata } from "next";
+import { notoSansArabic } from "@/fonts";
+import LayoutClient from "./layout-client";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -30,12 +15,14 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="en" dir="rtl">
-      <body
-        className={`${rubikMono} ${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Header />
-        {children}
+    <html lang="fa" dir="rtl" className={`${notoSansArabic.className}`} >
+      <head>
+        <meta charSet="UTF-8" />
+      </head>
+      <body className="bg-white text-black">
+        <LayoutClient>
+          {children}
+        </LayoutClient>
       </body>
     </html>
   );
