@@ -1,7 +1,5 @@
 "use client";
-
 import GiftCart from "@/components/giftcart";
-import { articles } from "@/components/sidebar";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";

@@ -4,9 +4,7 @@ import Link from "next/link";
 import GiftCart from "./giftcart";
 import HeaderDescription from "./header-description";
 import CurrentPrice from "./current-price";
-import { useEffect, useRef } from "react";
 import { UseMainPageContext } from "./main-page-context";
-import { FaShoppingCart, FaUser } from "react-icons/fa";
 import { BiSearch, BiShoppingBag, BiUser } from "react-icons/bi";
 
 interface HeaderProps {
